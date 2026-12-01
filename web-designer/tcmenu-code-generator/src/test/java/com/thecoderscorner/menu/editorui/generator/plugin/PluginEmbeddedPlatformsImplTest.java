@@ -24,7 +24,7 @@ class PluginEmbeddedPlatformsImplTest {
     void testEmbeddedPlatforms() {
         PluginEmbeddedPlatformsImpl platforms = new PluginEmbeddedPlatformsImpl();
         var codeGenSupplier = new CodeGeneratorSupplier(mock(ConfigurationStorage.class));
-        assertThat(platforms.getEmbeddedPlatforms()).containsExactly(ARDUINO_AVR, ARDUINO32, ARDUINO_ESP8266, ARDUINO_ESP32, STM32DUINO, RASPBERRY_PIJ, MBED_RTOS, PICO_SDK_CMAKE, ESP32_IDF_CMAKE, STM_CUBE_CMAKE);
+        assertThat(platforms.getEmbeddedPlatforms()).containsExactly(ARDUINO_AVR, ARDUINO32, ARDUINO_ESP8266, ARDUINO_ESP32, STM32DUINO, RASPBERRY_PIJ, MBED_RTOS, PICO_SDK_CMAKE, ESP32_IDF_CMAKE, STM_CUBE_CMAKE, ZEPHYR_WEST);
 
         assertEquals(ARDUINO_AVR, platforms.getEmbeddedPlatformFromId(ARDUINO_AVR.getBoardId()));
         assertEquals(ARDUINO32, platforms.getEmbeddedPlatformFromId(ARDUINO32.getBoardId()));
@@ -36,6 +36,7 @@ class PluginEmbeddedPlatformsImplTest {
         assertEquals(ESP32_IDF_CMAKE, platforms.getEmbeddedPlatformFromId(ESP32_IDF_CMAKE.getBoardId()));
         assertEquals(PICO_SDK_CMAKE, platforms.getEmbeddedPlatformFromId(PICO_SDK_CMAKE.getBoardId()));
         assertEquals(STM_CUBE_CMAKE, platforms.getEmbeddedPlatformFromId(STM_CUBE_CMAKE.getBoardId()));
+        assertEquals(ZEPHYR_WEST, platforms.getEmbeddedPlatformFromId(ZEPHYR_WEST.getBoardId()));
         assertThrows(IllegalArgumentException.class, () -> platforms.getEmbeddedPlatformFromId("invalidId"));
 
         assertTrue(ARDUINO_AVR.isUsesProgmem());

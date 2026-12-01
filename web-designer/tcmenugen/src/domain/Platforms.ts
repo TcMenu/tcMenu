@@ -12,6 +12,7 @@ export const MBED_RTOS = new EmbeddedPlatform("mbed RTOS", "MBED_RTOS", false);
 export const PICO_SDK_CMAKE = new EmbeddedPlatform("PicoSDK CMake", "PICO_SDK", false);
 export const ESP32_IDF_CMAKE = new EmbeddedPlatform("ESP32-IDF CMake", "ESP32_IDF_CMAKE", false);
 export const STM_CUBE_CMAKE = new EmbeddedPlatform("STM32 Cube CMake", "STM_CUBE_CMAKE", false);
+export const ZEPHYR_WEST = new EmbeddedPlatform("Zephyr West", "ZEPHYR_WEST", false);
 export const RASPBERRY_PIJ = new EmbeddedPlatform("RaspberryPI-Java", "RASPBERRY_PIJ", false);
 
 export const ALL_PLATFORMS = [
@@ -23,6 +24,7 @@ export const ALL_PLATFORMS = [
     PICO_SDK_CMAKE,
     ESP32_IDF_CMAKE,
     STM_CUBE_CMAKE,
+    ZEPHYR_WEST,
     MBED_RTOS,
     RASPBERRY_PIJ
 ];

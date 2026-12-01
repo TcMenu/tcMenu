@@ -26,6 +26,7 @@ public class EmbeddedPlatform {
     public final static EmbeddedPlatform MBED_RTOS = new EmbeddedPlatform("mbed RTOS", "MBED_RTOS", false);
     public final static EmbeddedPlatform PICO_SDK_CMAKE = new EmbeddedPlatform("PicoSDK CMake", "PICO_SDK", false);
     public final static EmbeddedPlatform STM_CUBE_CMAKE = new EmbeddedPlatform("STMCube CMake", "STM_CUBE_CMAKE", false);
+    public final static EmbeddedPlatform ZEPHYR_WEST = new EmbeddedPlatform("Zephyr West", "ZEPHYR_WEST", false);
     public final static EmbeddedPlatform ESP32_IDF_CMAKE = new EmbeddedPlatform("ESP32 IDF", "ESP32_IDF_CMAKE", false);
     public final static EmbeddedPlatform RASPBERRY_PIJ = new EmbeddedPlatform("RaspberryPI-Java", "RASPBERRY_PIJ", false);
 

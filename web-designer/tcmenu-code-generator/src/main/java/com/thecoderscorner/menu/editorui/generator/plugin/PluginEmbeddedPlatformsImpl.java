@@ -18,11 +18,11 @@ import static com.thecoderscorner.menu.editorui.generator.plugin.EmbeddedPlatfor
  *
  */
 public class PluginEmbeddedPlatformsImpl implements EmbeddedPlatforms {
-    private final List<EmbeddedPlatform> platforms = List.of(ARDUINO_AVR, ARDUINO32, ARDUINO_ESP8266, ARDUINO_ESP32, STM32DUINO, RASPBERRY_PIJ, MBED_RTOS, PICO_SDK_CMAKE, ESP32_IDF_CMAKE, STM_CUBE_CMAKE);
+    private final List<EmbeddedPlatform> platforms = List.of(ARDUINO_AVR, ARDUINO32, ARDUINO_ESP8266, ARDUINO_ESP32, STM32DUINO, RASPBERRY_PIJ, MBED_RTOS, PICO_SDK_CMAKE, ESP32_IDF_CMAKE, STM_CUBE_CMAKE, ZEPHYR_WEST);
     public static final List<EmbeddedPlatform> arduinoPlatforms = List.of(ARDUINO_AVR, ARDUINO32, ARDUINO_ESP8266, ARDUINO_ESP32, STM32DUINO);
-    public static final List<EmbeddedPlatform> allPlatforms = List.of(ARDUINO_AVR, ARDUINO32, ARDUINO_ESP8266, ARDUINO_ESP32, STM32DUINO, MBED_RTOS, PICO_SDK_CMAKE, ESP32_IDF_CMAKE, STM_CUBE_CMAKE);
-    public static final List<EmbeddedPlatform> trueCppPlatform = List.of(MBED_RTOS, PICO_SDK_CMAKE, ESP32_IDF_CMAKE, STM_CUBE_CMAKE);
-    public static final List<EmbeddedPlatform> trueCppPlatformArduino32 = List.of(MBED_RTOS, PICO_SDK_CMAKE, ARDUINO_ESP32, ESP32_IDF_CMAKE, STM_CUBE_CMAKE);
+    public static final List<EmbeddedPlatform> allPlatforms = List.of(ARDUINO_AVR, ARDUINO32, ARDUINO_ESP8266, ARDUINO_ESP32, STM32DUINO, MBED_RTOS, PICO_SDK_CMAKE, ESP32_IDF_CMAKE, STM_CUBE_CMAKE, ZEPHYR_WEST);
+    public static final List<EmbeddedPlatform> trueCppPlatform = List.of(MBED_RTOS, PICO_SDK_CMAKE, ESP32_IDF_CMAKE, STM_CUBE_CMAKE, ZEPHYR_WEST);
+    public static final List<EmbeddedPlatform> trueCppPlatformArduino32 = List.of(MBED_RTOS, PICO_SDK_CMAKE, ARDUINO_ESP32, ESP32_IDF_CMAKE, STM_CUBE_CMAKE, ZEPHYR_WEST);
     public static final List<EmbeddedPlatform> javaPlatforms = List.of(RASPBERRY_PIJ);
 
     public PluginEmbeddedPlatformsImpl() {
@@ -80,6 +80,8 @@ public class PluginEmbeddedPlatformsImpl implements EmbeddedPlatforms {
             return ESP32_IDF_CMAKE;
         } else if(id.equals(STM_CUBE_CMAKE.getBoardId())) {
             return STM_CUBE_CMAKE;
+        } else if(id.equals(ZEPHYR_WEST.getBoardId())) {
+            return ZEPHYR_WEST;
         } else {
             throw new IllegalArgumentException("No such board type: " + id);
         }
