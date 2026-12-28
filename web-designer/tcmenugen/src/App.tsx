@@ -298,7 +298,10 @@ export const LandingPage = () => {
             <section>
                 <h1>TcMenu Web Designer</h1>
                 <p style={{fontSize: '1.15rem', maxWidth: '720px'}}>
-                    Design your embedded menu structure, configure your project, and generate TcMenu code from one place.
+                    Design your embedded menu structure, configure your project, and generate TcMenu code from one place.</p>
+                <p>New to TcMenu?
+                    Learn about TcMenu at the <a href="https://www.thecoderscorner.com/products/arduino-libraries/tc-menu/">TcMenu home page</a>&nbsp;
+                    or read the <a href="https://www.thecoderscorner.com/products/apps/tcmenu-designer/getting-started-with-tcmenu-turbo/">getting started guide.</a>
                 </p>
 
                 <div style={{display: 'flex', gap: '12px', flexWrap: 'wrap', marginTop: '20px'}}>
@@ -323,29 +326,24 @@ export const LandingPage = () => {
                 <h2>Build a menu in three steps</h2>
                 <ol>
                     <li>
-                        <strong>Create or open a project</strong> — choose your target platform and project settings.
+                        <strong>Create or open a project</strong> — choose your
+                        &nbsp;<a href="https://www.thecoderscorner.com/products/arduino-libraries/">target platform</a> and project settings.
                     </li>
                     <li>
-                        <strong>Design your menu</strong> — add menu items, submenus, actions, values, and callbacks.
+                        <strong>Design your menu</strong> —
+                        &nbsp;<a href="https://www.thecoderscorner.com/products/apps/tcmenu-designer/">add menu items, submenus, actions, values, and callbacks</a>.
                     </li>
                     <li>
-                        <strong>Generate code</strong> — select display, input, theme, and remote options, then create your embedded code.
+                        <strong>Generate code</strong> —
+                        &nbsp;<a href="https://www.thecoderscorner.com/products/arduino-libraries/tc-menu/">select display, input, theme, and remote options, then create your embedded code</a>.
                     </li>
                 </ol>
             </section>
 
+            <h2>Library and Designer Versions</h2>
             <p>Keep the library and designer on the same version stream.
                 &nbsp;<NavLink to="/availableVersions" target="github">Pick which version of designer to use</NavLink>.</p>
             <p><a href="https://github.com/TcMenu/tcMenu/releases" target="github">View release notes on GitHub</a></p>
-
-            <section style={{marginTop: '24px'}}>
-                <p>
-                    New to TcMenu or need more detail? Read the{' '}
-                    <a href="https://www.thecoderscorner.com/products/apps/tcmenu-designer/">
-                        tcMenu Designer documentation
-                    </a>.
-                </p>
-            </section>
 
             <div style={{display: 'flex', justifyContent: 'left', gap: '16px', paddingTop: '16px'}}>
                 <img className="frontImg" src={tcIcon} alt="TcMenu Logo"/>

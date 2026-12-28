@@ -53,7 +53,7 @@ public class InterruptBasedRotaryEncoderPlugin extends BaseJavaPluginItem {
                 "affected by long running tasks. In nearly all cases this is the best implementation, and it is known " +
                 "working on: AVR, SAMD, STM32, ESP8266/ESP32, TEENSY, Pico, R4, mbed, Zephyr");
         codePlugin.setConfig(group.getConfig());
-        codePlugin.setDocsLink("https://www.thecoderscorner.com/products/arduino-libraries/tc-menu/tcmenu-plugins/encoder-switches-input-plugin/");
+        codePlugin.setDocsLink("https://www.thecoderscorner.com/products/arduino-libraries/io-abstraction/isr-based-rotary-encoder/");
         codePlugin.setJavaImpl(this);
         codePlugin.setManager(manager);
         codePlugin.setProperties(requiredProperties);

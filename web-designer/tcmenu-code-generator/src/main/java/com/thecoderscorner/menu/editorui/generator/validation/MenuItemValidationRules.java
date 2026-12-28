@@ -36,7 +36,7 @@ public class MenuItemValidationRules extends ChoicesPropertyValidationRules {
 
     @Override
     public PropValidationInfo getValidationInfo() {
-        return new PropValidationInfo(PropValidationInfo.PropertyValidationMode.FONT, 0, 0, itemTypeText(filter), List.of());
+        return new PropValidationInfo(PropValidationInfo.PropertyValidationMode.MENUITEM, 0, 0, itemTypeText(filter), List.of());
     }
 
     private String itemTypeText(Class<? extends MenuItem> filter) {

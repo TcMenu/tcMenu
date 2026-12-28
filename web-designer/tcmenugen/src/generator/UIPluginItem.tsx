@@ -176,16 +176,15 @@ const UIPluginItem: React.FC<UIPluginItemProps> = ({ subsystem, boardId, plugin,
                 );
             case PropertyValidationMode.MENUITEM:
                 const items = getFilteredMenuItems(propDesc.validation.menuItemFilter || "*");
-                // if the current value is not in the list, and is not empty, we might want to show it as an invalid option or just "No Item"
-                // But the requirement says "it should be selected by default if available"
+                const isNone = !prop.latestValue || prop.latestValue === "-1";
                 return (
                     <select
                         id={prop.name}
-                        className={prop.latestValue && !items.some(it => it.getMenuId() === prop.latestValue) ? "invalid-input" : ""}
-                        value={prop.latestValue}
+                        className={!isNone && !items.some(it => it.getMenuId() === prop.latestValue) ? "invalid-input" : ""}
+                        value={prop.latestValue || "-1"}
                         onChange={(e) => onChange(prop.name, e.target.value)}
                     >
-                        <option value="">No Item</option>
+                        <option value="-1">No Item</option>
                         {items.map(item => (
                             <option key={item.getMenuId()} value={item.getMenuId()}>
                                 {item.getItemName()} [{item.getMenuId()}]

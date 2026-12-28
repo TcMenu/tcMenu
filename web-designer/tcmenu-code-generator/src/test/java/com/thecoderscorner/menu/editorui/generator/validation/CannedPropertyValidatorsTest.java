@@ -6,6 +6,8 @@
 
 package com.thecoderscorner.menu.editorui.generator.validation;
 
+import com.thecoderscorner.menu.domain.BooleanMenuItem;
+import com.thecoderscorner.menu.domain.MenuItem;
 import com.thecoderscorner.menu.editorui.generator.CodeGeneratorOptionsBuilder;
 import com.thecoderscorner.menu.editorui.generator.parameters.FontDefinition;
 import com.thecoderscorner.menu.editorui.generator.parameters.FontMode;
@@ -143,5 +145,16 @@ class CannedPropertyValidatorsTest {
         assertTrue(validator.isValueValid("helloWorld"));
         assertEquals("Device pins", validator.getNameOfCurrentChoice(InternalDeviceExpander.DEVICE_ID));
         assertEquals("IoExpander Validator", validator.toString());
+    }
+
+    @Test
+    public void testMenuItemValidator() {
+        var boolValidator = CannedPropertyValidators.menuItemValidatorForSpecifcType(BooleanMenuItem.class);
+        assertEquals(PropValidationInfo.PropertyValidationMode.MENUITEM, boolValidator.getValidationInfo().getMode());
+        assertEquals("boolean", boolValidator.getValidationInfo().getMenuItemFilter());
+
+        var allValidator = CannedPropertyValidators.menuItemValidatorForAllItems();
+        assertEquals(PropValidationInfo.PropertyValidationMode.MENUITEM, allValidator.getValidationInfo().getMode());
+        assertEquals("*", allValidator.getValidationInfo().getMenuItemFilter());
     }
 }
