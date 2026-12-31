@@ -222,6 +222,5 @@ public class ArduinoGeneratorTest {
         generator.startConversion(projectDir, pluginConfig.getPlugins(), tree, List.of(), standardOptions, LocaleMappingHandler.NOOP_IMPLEMENTATION, allProperties);
 
         verify(feedbackLogger).error("You have at least one scroll choice item that creates a data variable in code, but the variable name for it is unset.");
-        verify(feedbackLogger).error("Please fix any errors before deploying.");
     }
 }

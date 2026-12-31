@@ -98,7 +98,7 @@ public class CoreCodeGeneratorTest {
         var scrollItem = new ScrollChoiceMenuItemBuilder()
                 .withId(1)
                 .withName("ScrollChoice")
-                .withChoiceMode(ScrollChoiceMenuItem.ScrollChoiceMode.ARRAY_IN_EEPROM)
+                .withChoiceMode(ScrollChoiceMenuItem.ScrollChoiceMode.ARRAY_IN_RAM)
                 .withNumEntries(5)
                 .withItemWidth(10)
                 .withVariable(varName)
@@ -107,7 +107,7 @@ public class CoreCodeGeneratorTest {
 
         assertThatThrownBy(() -> generator.doSanityChecks())
                 .isInstanceOf(TcMenuConversionException.class)
-                .hasMessageContaining("Menu sanity checks have failed.");
+                .hasMessageContaining("Menu sanity checks have failed. Please see earlier log lines for the source.");
 
         verify(feedbackLogger).error("You have at least one scroll choice item that creates a data variable in code, but the variable name for it is unset.");
     }
