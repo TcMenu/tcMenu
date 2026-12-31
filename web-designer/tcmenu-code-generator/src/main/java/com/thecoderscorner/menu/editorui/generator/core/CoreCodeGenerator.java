@@ -524,18 +524,30 @@ public abstract class CoreCodeGenerator implements CodeGenerator {
             errorFound = true;
         }
 
-        if (noEeprom && allItems.stream().anyMatch(mt -> mt instanceof ScrollChoiceMenuItem sc && sc.getChoiceMode() == ARRAY_IN_EEPROM)) {
+        var scrollWithoutEepromList = allItems.stream()
+                .filter(mt -> mt instanceof ScrollChoiceMenuItem sc && sc.getChoiceMode() == ARRAY_IN_EEPROM)
+                .toList();
+        if (noEeprom && !scrollWithoutEepromList.isEmpty()) {
             feedbackLogger.error("You have included a scroll choice item that reads from EEPROM but have not configured an EEPROM.");
+            scrollWithoutEepromList.forEach(mt -> feedbackLogger.error("Problem MenuItem: " + mt.getName()));
             errorFound = true;
         }
 
-        if(allItems.stream().anyMatch(mt -> mt instanceof ScrollChoiceMenuItem sc && sc.doesNeedVariable() && !StringUtils.hasLength(sc.getVariable()))) {
+        var scrollWithoutNameList = allItems.stream()
+                .filter(mt -> mt instanceof ScrollChoiceMenuItem sc && sc.doesNeedVariable() && !StringUtils.hasLength(sc.getVariable()))
+                .toList();
+        if(!scrollWithoutNameList.isEmpty()) {
             feedbackLogger.error("You have at least one scroll choice item that creates a data variable in code, but the variable name for it is unset.");
+            scrollWithoutNameList.forEach(mt -> feedbackLogger.error("Problem MenuItem: " + mt.getName()));
             errorFound = true;
         }
 
-        if (!eepromAuthenticator && allItems.stream().anyMatch(mt -> mt instanceof CustomBuilderMenuItem ci && ci.getMenuType() == AUTHENTICATION)) {
+        var authWithoutEepromList = allItems.stream()
+                .filter(mt -> mt instanceof CustomBuilderMenuItem ci && ci.getMenuType() == AUTHENTICATION)
+                .toList();
+        if (!eepromAuthenticator && !authWithoutEepromList.isEmpty()) {
             feedbackLogger.error("You have included an EEPROM authentication menu item without using EEPROM authentication.");
+            authWithoutEepromList.forEach(mt -> feedbackLogger.error("Problem MenuItem: " + mt.getName()));
             errorFound = true;
         }
 
@@ -545,8 +557,7 @@ public abstract class CoreCodeGenerator implements CodeGenerator {
         }
 
         if (errorFound) {
-            feedbackLogger.error("Please fix any errors before deploying.");
-            throw new TcMenuConversionException("Menu sanity checks have failed.");
+            throw new TcMenuConversionException("Menu sanity checks have failed. Please see earlier log lines for the source.");
         }
     }
 

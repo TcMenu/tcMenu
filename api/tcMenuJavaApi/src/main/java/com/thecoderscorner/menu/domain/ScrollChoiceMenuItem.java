@@ -55,7 +55,7 @@ public class ScrollChoiceMenuItem extends MenuItem {
     }
 
     public boolean doesNeedVariable() {
-        return choiceMode == ScrollChoiceMode.ARRAY_IN_EEPROM || choiceMode == ScrollChoiceMode.ARRAY_IN_RAM;
+        return choiceMode == ScrollChoiceMode.ARRAY_IN_RAM;
     }
 
     @Override
