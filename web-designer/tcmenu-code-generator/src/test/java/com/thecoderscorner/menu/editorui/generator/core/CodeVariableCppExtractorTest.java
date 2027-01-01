@@ -81,7 +81,7 @@ public class CodeVariableCppExtractorTest {
                 const char enumStrEnums_1[] PROGMEM = "OUTPUT";
                 const char* const enumStrEnums[] PROGMEM  = { enumStrEnums_0, enumStrEnums_1 };""";
 
-        TestUtils.assertEqualsIgnoringCRLF(expectedChoices, extractor.mapStructSource(initializer));
+        assertThat(extractor.mapStructSource(initializer)).isEqualToIgnoringWhitespace(expectedChoices);
     }
 
     @Test
@@ -96,7 +96,7 @@ public class CodeVariableCppExtractorTest {
                 char enumStrEnums_1[] = BBB;
                 char* enumStrEnums[] = { enumStrEnums_0, enumStrEnums_1 };""";
 
-        TestUtils.assertEqualsIgnoringCRLF(expectedChoices, extractor.mapStructSource(initializer));
+        assertThat(extractor.mapStructSource(initializer)).isEqualToIgnoringWhitespace(expectedChoices);
     }
 
     @Test

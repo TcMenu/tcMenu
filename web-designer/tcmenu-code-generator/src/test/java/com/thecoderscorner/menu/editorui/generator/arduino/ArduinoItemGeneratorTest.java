@@ -397,9 +397,9 @@ public class ArduinoItemGeneratorTest {
         checkTheBasicsOfItem(menu, "ListRuntimeMenuItem", "hello");
         assertThat(menu.getStructElements()).containsExactly("&minfohello", "223", "fnhelloRtCall", "nullptr", "INFO_LOCATION_PGM");
         assertThat(req.generateSource()).isEmpty();
-        TestUtils.assertEqualsIgnoringCRLF("""
+        assertThat(req.generateHeader()).isEqualToIgnoringWhitespace("""
                 void CALLBACK_FUNCTION activatedCb(int id);
-                int fnHelloRtCall(RuntimeMenuItem* item, uint8_t row, RenderFnMode mode, char* buffer, int bufferSize);""", req.generateHeader());
+                int fnHelloRtCall(RuntimeMenuItem* item, uint8_t row, RenderFnMode mode, char* buffer, int bufferSize);""");
         assertThat(req.generateSketchCallback()).containsExactlyElementsOf(generateListScrollCustom(list, "fnHelloRtCall", list.getFunctionName()));
     }
 

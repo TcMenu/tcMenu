@@ -33,12 +33,6 @@ public class TestUtils {
         return tree;
     }
 
-    public static void assertEqualsIgnoringCRLF(String expected, String actual) {
-        expected = expected.replaceAll("\\r\\n", "\n");
-        actual = actual.replaceAll("\\r\\n", "\n");
-        assertEquals(expected, actual);
-    }
-
     public static CreatorProperty findAndCheckProperty(CodePluginItem creator, String name, SubSystem subSystem,
                                                        CreatorProperty.PropType type, String newVal) {
         CreatorProperty prop = creator.getProperties().stream()

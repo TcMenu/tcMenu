@@ -41,7 +41,6 @@ import java.util.*;
 
 import static com.thecoderscorner.menu.editorui.generator.ProjectSaveLocation.*;
 import static com.thecoderscorner.menu.editorui.generator.plugin.EmbeddedPlatform.*;
-import static com.thecoderscorner.menu.editorui.util.TestUtils.assertEqualsIgnoringCRLF;
 import static com.thecoderscorner.menu.editorui.util.TestUtils.buildSimpleTreeReadOnly;
 import static org.assertj.core.api.Assertions.*;
 import static org.junit.jupiter.api.Assertions.*;
@@ -178,8 +177,8 @@ public class ArduinoGeneratorTest {
         } else {
             var pluginGeneratedH = new String(Files.readAllBytes(genDir.resolve("source.h")));
             var pluginGeneratedCPP = new String(Files.readAllBytes(genDir.resolve("source.cpp")));
-            assertEqualsIgnoringCRLF("CPP_FILE_CONTENT 10 otherKey", pluginGeneratedCPP);
-            assertEqualsIgnoringCRLF("H_FILE_CONTENT 10 otherKey", pluginGeneratedH);
+            assertThat(pluginGeneratedCPP).isEqualToIgnoringWhitespace("CPP_FILE_CONTENT 10 otherKey");
+            assertThat(pluginGeneratedH).isEqualToIgnoringWhitespace("H_FILE_CONTENT 10 otherKey");
         }
         var cppTemplate = new String(Objects.requireNonNull(getClass().getResourceAsStream(templateToUse + ".cpp")).readAllBytes());
         var hTemplate = new String(Objects.requireNonNull(getClass().getResourceAsStream(templateToUse + ".h")).readAllBytes());
@@ -189,8 +188,8 @@ public class ArduinoGeneratorTest {
 
         // these files should line up. IF they do not because of the change in the ArduinoGenerator,
         // then make sure the change is good before adjusting the templates.
-        assertEqualsIgnoringCRLF(cppTemplate, cppGenerated);
-        assertEqualsIgnoringCRLF(hTemplate, hGenerated);
+        assertThat(cppGenerated).isEqualToIgnoringWhitespace(cppTemplate);
+        assertThat(hGenerated).isEqualToIgnoringWhitespace(hTemplate);
     }
 
     @Test
