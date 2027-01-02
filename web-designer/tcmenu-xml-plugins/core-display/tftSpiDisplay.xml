@@ -60,6 +60,7 @@
         <Header name="tcMenuTfteSpi.h" inSource="true"/>
         <Header name="graphics/MenuTouchScreenEncoder.h" inSource="false" whenProperty="TFT_TOUCH_SCREEN_REQUIRED" isValue="true"/>
         <Header name="extras/DrawableTouchCalibrator.h" inSource="false" applicabilityRef="touchCalibrationNeeded"/>
+        <Header name="graphics/TcTouchKeyboardController.h" inSource="false"/>
     </IncludeFiles>
 
     <GlobalVariables>
@@ -114,5 +115,10 @@
         </Function>
 
         <Function name="start" object="touchScreen"  whenProperty="TFT_TOUCH_SCREEN_REQUIRED" isValue="true" />
+
+        <Function name="setTouchScreenManager" object="renderer.getTouchKeyboardController()" pointer="true">
+            <Param ref="touchScreen"/>
+        </Function>
+
     </SetupFunctions>
 </TcMenuPlugin>

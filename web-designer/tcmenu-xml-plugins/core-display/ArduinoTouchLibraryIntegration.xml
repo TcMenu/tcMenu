@@ -51,6 +51,7 @@
         <Header name="graphics/MenuTouchScreenEncoder.h" inSource="false" />
         <Header name="tcMenuAdaTouchDriver.h" inSource="true" />
         <Header name="extras/DrawableTouchCalibrator.h" inSource="false" whenProperty="TOUCH_SCREEN_CALIBRATE" isValue="true"/>
+        <Header name="graphics/TcTouchKeyboardController.h" inSource="false"/>
     </IncludeFiles>
 
     <GlobalVariables>
@@ -91,8 +92,13 @@
             <Param ref="renderer"/>
             <Param ref="${ROOT}"/>
         </Function>
+
         <Function name="setRotation" object="touchDevice" whenProperty="TOUCH_LIBRARY" isValue="XPT2046_Touchscreen">
             <Param value="${HARDWARE_TOUCH_ROTATION}"/>
+        </Function>
+
+        <Function name="setTouchScreenManager" object="renderer.getTouchKeyboardController()" pointer="true">
+            <Param ref="touchScreen"/>
         </Function>
     </SetupFunctions>
 </TcMenuPlugin>
